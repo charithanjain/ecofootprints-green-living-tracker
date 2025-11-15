@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="scoreboard-container">
+    <h2 style="text-align:center;">Top 10 Posts</h2>
+	<hr>
+    <ol>
+        {% for post in scoreboard %}
+        <li class="scoreboard-item">
+            <img src="{{ url_for('static', filename=post.image_url) }}" class="user-avatar" alt="User Avatar">
+            <div class="user-info">
+                <h4>{{ post.username }}</h4>
+                <p class="like-count">{{ post.likes }} likes</p>
+            </div>
+			<div class="user-info">
+			<p class="like-count" style="margin-top:15px;">{{ post.caption }}</p>
+			</div>
+            {% if post.crown == 'gold' %}
+            <i class="fas fa-crown gold"></i>
+            {% elif post.crown == 'silver' %}
+            <i class="fas fa-crown silver"></i>
+            {% elif post.crown == 'bronze' %}
+            <i class="fas fa-crown bronze"></i>
+            {% else %}
+            <i class="fas fa-crown normal"></i>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center">
+    <div class="feed-container">
+        {% for post in posts %}
+        <div class="post">
+            <h3><i class="fas fa-user-circle"></i> {{ post.username }}</h3>
+            <div class="post-image-container">
+                <img src="{{ url_for('static', filename=post.image_url) }}" class="post-image" alt="Post Image">
+            </div>
+            <form method="post" action="{{ url_for('like', post_id=post.id) }}" class="like-form">
+                <button type="submit" class="heart-btn">
+                    {% if post.user_has_liked %}
+                    <i class="fas fa-heart" style='font-size:24px;color:red'></i>
+                    {% else %}
+                    <i class="far fa-heart" style='font-size:24px;color:red'></i>
+                    {% endif %}
+                </button>
+            </form>
+            <p class="post-caption">{{ post.caption }}</p> <!-- Display the caption here -->
+            <div class="post-footer">
+                <p class="like-count">{{ post.likes }} likes</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

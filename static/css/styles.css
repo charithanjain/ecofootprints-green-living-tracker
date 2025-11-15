@@ -1,0 +1,452 @@
+/* Global styles */
+.body1 {
+    font-family: 'Georgia', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url("../img/bg.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed; /* Optional: Ensures the background image stays fixed while scrolling */
+    margin: 0;
+    padding: 0;
+    height: 100vh; /* Ensure it covers the full viewport height */
+    width: 100vw; /* Ensure it covers the full viewport width */
+}
+
+
+.container {
+    max-width: 960px;
+    margin: 10px auto;
+}
+
+/* Navbar styles */
+.navbar {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #000;
+}
+
+.nav-link {
+    color: #000;
+    font-weight: bold;
+}
+
+.nav-link:hover {
+    color: #007bff;
+}
+
+/* Main content styles */
+.feed-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px; /* Adjust margin as needed */
+}
+
+.post {
+    width: 100%;
+    max-width: 500px; /* Adjust max-width as needed */
+    background-color: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 20px; /* Add margin between posts */
+}
+
+.post h3 {
+    padding: 10px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #ffffff;
+    border-bottom: 1px solid #000;
+}
+
+.post .post-image-container {
+    width: 100%;
+    height: 300px; /* Set a fixed height for the image container */
+    overflow: hidden;
+}
+
+.post img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.post-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.like-form {
+    margin: 0;
+}
+
+.heart-btn {
+    background: none;
+    border: none;
+    color: #000;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.heart-btn i {
+    transition: color 0.3s;
+}
+
+.heart-btn i.liked {
+    color: red;
+}
+
+.like-count {
+    margin-left: 5px;
+    font-weight: bold;
+}
+
+/* Scoreboard styles */
+.scoreboard-container {
+    margin-top: 30px;
+    background: white;
+    margin-left: 145px;
+    border-radius: 10px;
+    padding: 50px;
+}
+
+.scoreboard-container h1{
+	text-align: center;
+	color: green;
+}
+
+.scoreboard-container h2{
+	color: green;
+}
+
+.scoreboard-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.scoreboard-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.scoreboard-item .user-info {
+    flex: 1;
+}
+
+.scoreboard-item .user-info h4 {
+    margin: 0;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.scoreboard-item .like-count {
+    font-weight: bold;
+}
+
+.scoreboard-item .crown {
+    margin-left: 10px;
+    font-size: 20px;
+}
+
+.gold {
+    color: gold;
+}
+
+.silver {
+    color: silver;
+}
+
+.bronze {
+    color: #cd7f32;
+}
+
+/* Upload button styles */
+#upload-btn {
+    position: fixed;
+    bottom: 60px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: green;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    font-size: 24px;
+    z-index: 999;
+    transition: background-color 0.3s;
+}
+
+#upload-btn:hover {
+    background-color: #00ff66;
+}
+
+/* Upload modal styles */
+#upload-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px;
+    border-radius: 5px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 10px;
+    }
+    .post {
+        width: 100%;
+    }
+    .scoreboard-item img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 0 5px;
+    }
+    .post {
+        width: 100%;
+    }
+    .post h3 {
+        font-size: 14px;
+    }
+    .post img {
+        height: 200px;
+    }
+    .scoreboard-item img {
+        width: 30px;
+        height: 30px;
+    }
+    .scoreboard-item .user-info h4 {
+        font-size: 14px;
+    }
+}
+
+/* Sign-in and Sign-up page styles */
+.card {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.card form input[type="text"],
+.card form input[type="email"],
+.card form input[type="password"],
+.card form button {
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.card form button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.card form button:hover {
+    background-color: #0056b3;
+}
+
+.card form p {
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Profile popup styles (unchanged from previous) */
+.profile-icon {
+    position: relative;
+}
+
+#profile-btn {
+    background: none;
+    border: none;
+    color: #000;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#profile-btn i {
+    margin-right: 5px;
+}
+
+.profile-popup {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.profile-popup a {
+    color: #000;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.profile-popup a:hover {
+    background-color: #f1f1f1;
+}
+
+.profile-icon:hover .profile-popup {
+    display: block;
+}
+
+
+/* Main content styles */
+.profile-container {
+    max-width: 960px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.profile-header i {
+    margin-right: 10px;
+}
+
+.profile-details p {
+	text-align: center;
+    margin: 5px 0;
+    font-size: 16px;
+    color: #000;
+}
+/* Posts container styles */
+.posts-container {
+    margin-top: 20px;
+}
+
+.post {
+    margin-bottom: 20px;
+}
+
+.post img {
+    width: 100%;
+    height: auto;
+    cursor: pointer;
+}
+
+.card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Add this to your CSS file */
+.modal-content select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.post-caption {
+    padding: 10px;
+    margin: 0;
+    font-size: 14px;
+    color: #000;
+}
+.bg-light1 {
+	background-color: #ffffff !important;
+}
+.btn-primary1 {
+	color: #fff;
+    background-color: #ffffff;
+    border-color: black;
+}
+.btn1 {
+	display: inline-block;
+    font-weight: 400;
+    color: #fff;
+    text-align: center;
+    vertical-align: middle;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    background-color: #04cf08;
+    border: 1px solid transparent;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: .25rem;
+    transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
